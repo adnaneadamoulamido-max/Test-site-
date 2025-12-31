@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hébergement Test - Hackers Academy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0e1621;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #17212b;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #2b5278;
+        }
+        h2 { color: #5288c1; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: none;
+            background: #242f3d;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #5288c1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #639cd9; }
+        #status {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🚀 Test Bot Telegram</h2>
+        <p>Entrez une donnée pour tester l'envoi vers votre ID.</p>
+        
+        <input type="text" id="userInput" placeholder="Ex: Connexion réussie...">
+        <button onclick="sendToTelegram()">VÉRIFIER LA CONNEXION</button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // CONFIGURATION AUTOMATIQUE
+        const CONFIG = {
+            TOKEN: "8359189578:AAGNnt26ArU9GPPkZoT5Mf3bFxI8EO-Y9Vs",
+            CHAT_ID: "7853932032"
+        };
+
+        async function sendToTelegram() {
+            const input = document.getElementById('userInput').value;
+            const statusDiv = document.getElementById('status');
+
+            if (!input) {
+                statusDiv.style.color = "#ff9800";
+                statusDiv.innerHTML = "⚠️ Veuillez écrire quelque chose.";
+                return;
+            }
+
+            statusDiv.style.color = "#aaa";
+            statusDiv.innerHTML = "⏳ Envoi en cours...";
+
+            const message = `🔔 **TEST SYSTÈME**\n\nDonnée : ${input}\nStatus : Site opérationnel ✅`;
+            const url = `https://api.telegram.org/bot${CONFIG.TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CONFIG.CHAT_ID,
+                        text: message,
+                        parse_mode: "Markdown"
+                    })
+                });
+
+                if (response.ok) {
+                    statusDiv.style.color = "#4caf50";
+                    statusDiv.innerHTML = "✅ REÇU SUR TELEGRAM !";
+                } else {
+                    statusDiv.style.color = "#f44336";
+                    statusDiv.innerHTML = "❌ ERREUR : Token ou ID invalide.";
+                }
+            } catch (error) {
+                statusDiv.style.color = "#f44336";
+                statusDiv.innerHTML = "❌ ERREUR : Problème de connexion.";
+            }
+        }
+    </script>
+</body>
+</html>
+
